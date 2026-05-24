@@ -9,6 +9,8 @@ const STATS = [
 ];
 
 
+
+
 const ACTIVITY = [
   { time: '2h ago',  text: 'Tender TN-2024-089 submitted for review' },
   { time: '4h ago',  text: 'Employee J. Doe added to Procurement dept.' },
