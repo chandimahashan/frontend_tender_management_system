@@ -1,0 +1,75 @@
+.tender-page { display: flex; flex-direction: column; gap: 1.25rem; }
+
+/* Summary cards */
+.summary-cards {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.summary-card {
+  flex: 1;
+  min-width: 110px;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+}
+
+.card-count { font-size: 1.8rem; font-weight: 700; line-height: 1; }
+.card-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; opacity: 0.7; }
+
+.status-open      { background: #e6f4ea; color: #2e7d32; }
+.status-closed    { background: #fff3e0; color: #e65100; }
+.status-awarded   { background: #e3f2fd; color: #1565c0; }
+.status-cancelled { background: #fce4ec; color: #b71c1c; }
+.status-total     { background: #E3F2FD; color: #1e3a5f; }
+
+/* Toolbar */
+.page-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.filters { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+.filter-input,
+.filter-select {
+  padding: 8px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  outline: none;
+  background: #fff;
+  color: #2d3748;
+  transition: border-color 0.15s;
+}
+
+.filter-input { min-width: 200px; }
+
+.filter-input:focus,
+.filter-select:focus { border-color: #E3F2FD; }
+
+
+/* Error banner */
+.error-banner {
+  background: #fff5f5;
+  border: 1px solid #fed7d7;
+  color: #c53030;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+}
+
+/* Delete confirm message */
+.confirm-msg {
+  font-size: 0.9rem;
+  color: #4a5568;
+  line-height: 1.6;
+  margin: 0;
+}

@@ -1,0 +1,76 @@
+/* ── Base ─────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 20px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: inherit;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ── Variants ─────────────────────────────────────────────────── */
+.btn-primary {
+  background: #E3F2FD;
+  color: #1e3a5f;
+  border-color: #B3D9F8;
+}
+.btn-primary:hover:not(:disabled) { background: #B3D9F8; }
+
+.btn-ghost {
+  background: #fff;
+  color: #4a5568;
+  border-color: #e2e8f0;
+}
+.btn-ghost:hover:not(:disabled) { background: #f7fafc; border-color: #cbd5e0; }
+
+.btn-danger {
+  background: #c53030;
+  color: #fff;
+  border-color: #c53030;
+}
+.btn-danger:hover:not(:disabled) { background: #9b2c2c; border-color: #9b2c2c; }
+
+/* icon-only button (edit / delete in tables) */
+.btn-icon {
+  padding: 5px 7px;
+  background: none;
+  border-color: transparent;
+  font-size: 1rem;
+  border-radius: 6px;
+  color: #718096;
+}
+.btn-icon:hover:not(:disabled) { background: #f0f4f8; }
+.btn-icon.edit:hover:not(:disabled)   { color: #1e3a5f; }
+.btn-icon.delete:hover:not(:disabled) { color: #c53030; }
+
+/* ── Sizes ────────────────────────────────────────────────────── */
+.btn-sm { padding: 5px 14px; font-size: 0.82rem; }
+.btn-lg { padding: 10px 28px; font-size: 1rem; }
+
+/* ── Loading spinner ─────────────────────────────────────────── */
+.btn-spinner {
+  width: 13px;
+  height: 13px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: btn-spin 0.6s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes btn-spin {
+  to { transform: rotate(360deg); }
+}

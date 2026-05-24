@@ -1,0 +1,59 @@
+/* Form */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-group { display: flex; flex-direction: column; gap: 4px; }
+.form-group.span-2 { grid-column: span 2; }
+
+.form-group label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #4a5568;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.req { color: #e53e3e; }
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 0.9rem;
+  color: #2d3748;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  font-family: inherit;
+  background: #fafafa;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #1e3a5f;
+  box-shadow: 0 0 0 3px rgba(30,58,95,0.1);
+  background: #fff;
+}
+
+.form-group input:disabled { background: #f0f4f8; color: #718096; }
+
+.form-group textarea { resize: vertical; }
+
+.has-error input,
+.has-error select {
+  border-color: #e53e3e;
+}
+
+.error-msg {
+  font-size: 0.75rem;
+  color: #e53e3e;
+}
+
+/* form inside popup — remove top padding since Popup owns the header */
+.tender-form { padding: 0; }

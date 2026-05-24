@@ -1,0 +1,93 @@
+/* ── Overlay ──────────────────────────────────────────────────── */
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 500;
+  padding: 1rem;
+  animation: popup-fade-in 0.15s ease;
+}
+
+@keyframes popup-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Box ──────────────────────────────────────────────────────── */
+.popup-box {
+  background: #fff;
+  border-radius: 12px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: popup-slide-in 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes popup-slide-in {
+  from { transform: translateY(-12px); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
+
+/* ── Sizes ────────────────────────────────────────────────────── */
+.popup-sm { max-width: 420px; }
+.popup-md { max-width: 640px; }
+.popup-lg { max-width: 860px; }
+
+/* ── Header ───────────────────────────────────────────────────── */
+.popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #E3F2FD;
+  color: #1e3a5f;
+  padding: 1rem 1.5rem;
+  flex-shrink: 0;
+}
+
+.popup-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.popup-close {
+  background: none;
+  border: none;
+  color: #1e3a5f;
+  font-size: 1.1rem;
+  line-height: 1;
+  padding: 2px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.popup-close:hover { background: rgba(30, 58, 95, 0.12); color: #1e3a5f; }
+
+/* ── Body ─────────────────────────────────────────────────────── */
+.popup-body {
+  padding: 1.5rem;
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* ── Footer ───────────────────────────────────────────────────── */
+.popup-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #edf2f7;
+  flex-shrink: 0;
+}
+
+/* ── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .popup-box { border-radius: 8px; }
+  .popup-body { padding: 1rem; }
+  .popup-footer { padding: 0.75rem 1rem; }
+}
