@@ -46,7 +46,12 @@ export default function TenderPage() {
   const handleCreate = async (data) => {
     setSaving(true);
     try {
-      await tenderApi.create(data);
+      const { files, ...payload } = data;
+      const response = await tenderApi.create(payload);
+      const tender = response.data;
+      if (files?.length > 0) {
+        await tenderApi.uploadAttachments(tender.tenderId, files);
+      }
       setShowForm(false);
       load();
     } catch (err) {
@@ -59,7 +64,11 @@ export default function TenderPage() {
   const handleUpdate = async (data) => {
     setSaving(true);
     try {
-      await tenderApi.update(editTarget.tenderId, data);
+      const { files, ...payload } = data;
+      await tenderApi.update(editTarget.tenderId, payload);
+      if (files?.length > 0) {
+        await tenderApi.uploadAttachments(editTarget.tenderId, files);
+      }
       setEditTarget(null);
       load();
     } catch (err) {

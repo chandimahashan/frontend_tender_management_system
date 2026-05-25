@@ -9,6 +9,13 @@ export const tenderApi = {
   create:  (data)       => axios.post(BASE, data),
   update:  (id, data)   => axios.put(`${BASE}/${id}`, data),
   remove:  (id)         => axios.delete(`${BASE}/${id}`),
+  uploadAttachments: (id, files) => {
+    const formData = new FormData();
+    files.forEach(file => formData.append('files', file));
+    return axios.post(`${BASE}/${id}/attachments`, formData, {
+      headers: { 'Content-Type': 'multipart/form-data' }
+    });
+  },
 };
 
 // Map DB status values to badge colours

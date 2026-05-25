@@ -11,6 +11,7 @@ const EMPTY = {
 
 export default function TenderForm({ initial, onSubmit, onCancel, loading }) {
   const [form, setForm] = useState(EMPTY);
+  const [files, setFiles] = useState([]);
   const [errors, setErrors] = useState({});
 
   useEffect(() => {
@@ -27,6 +28,7 @@ export default function TenderForm({ initial, onSubmit, onCancel, loading }) {
     } else {
       setForm(EMPTY);
     }
+    setFiles([]);
     setErrors({});
   }, [initial]);
 
@@ -52,7 +54,12 @@ export default function TenderForm({ initial, onSubmit, onCancel, loading }) {
       ...form,
       budget:   form.budget   ? Number(form.budget)        : null,
       deadline: form.deadline ? form.deadline               : null,
+      files,
     });
+  };
+
+  const handleFileChange = (e) => {
+    setFiles(Array.from(e.target.files));
   };
 
   const isEdit = !!initial;
@@ -116,6 +123,19 @@ export default function TenderForm({ initial, onSubmit, onCancel, loading }) {
           <div className="form-group">
             <label>Deadline</label>
             <input name="deadline" type="date" value={form.deadline} onChange={change} />
+          </div>
+
+          <div className="form-group span-2">
+            <label>Attachments</label>
+            <input
+              name="attachments"
+              type="file"
+              accept=".pdf"
+              multiple
+              onChange={handleFileChange}
+            />
+            <small>Upload one or more PDF files for the tender.</small>
+            {files.length > 0 && <span>{files.length} file(s) selected</span>}
           </div>
 
         </div>
